@@ -1,17 +1,568 @@
 ---
+import "../styles/global.css";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Car,
+  CheckCircle2,
+  ClipboardCheck,
+  Clock3,
+  Gauge,
+  MapPin,
+  MapPinned,
+  Menu,
+  MessageCircle,
+  Navigation,
+  PackageSearch,
+  Paintbrush,
+  Plus,
+  ShieldCheck,
+  Truck,
+  Wrench,
+} from "@lucide/astro";
 
+const whatsappUrl =
+  "https://wa.me/18763333322?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Whole%20Hearted%20Car%20Service%20membership.";
+const address = "16 Ferry Pen, Kingston, Jamaica";
+const mapsUrl =
+  "https://www.google.com/maps/dir/?api=1&destination=16%20Ferry%20Pen%2C%20Kingston%2C%20Jamaica";
+const appleMapsUrl =
+  "https://maps.apple.com/?daddr=16%20Ferry%20Pen%2C%20Kingston%2C%20Jamaica";
+const wazeUrl =
+  "https://waze.com/ul?q=16%20Ferry%20Pen%2C%20Kingston%2C%20Jamaica&navigate=yes";
+
+const services = [
+  {
+    icon: Gauge,
+    title: "Diagnostics & Inspection",
+    text: "Fault checks, inspection notes, and clearer next-step guidance before repair work begins.",
+  },
+  {
+    icon: Wrench,
+    title: "Maintenance Service",
+    text: "Engine, transmission, brake, and routine maintenance for drivers who want organized service history.",
+  },
+  {
+    icon: Paintbrush,
+    title: "Body & Paint",
+    text: "Body repair and paint support for vehicles that need cosmetic or collision-related attention.",
+  },
+  {
+    icon: PackageSearch,
+    title: "Overseas Parts Sourcing",
+    text: "Support finding parts overseas when local availability is difficult or uncertain.",
+  },
+  {
+    icon: Truck,
+    title: "Towing Support",
+    text: "Towing assistance coordination when a vehicle cannot safely arrive at the shop on its own.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Repair Arrangement",
+    text: "A more trackable path from inspection to quotation, repair arrangement, payment, and pickup.",
+  },
+];
+
+const benefits = [
+  {
+    icon: ShieldCheck,
+    title: "Organized Service Process",
+    text: "Members receive a clearer flow from inquiry to inspection, quotation, repair arrangement, and pickup.",
+  },
+  {
+    icon: MessageCircle,
+    title: "WhatsApp Communication",
+    text: "Members can message the shop about service questions, appointment information, parts updates, and vehicle status.",
+  },
+  {
+    icon: Car,
+    title: "Clear Vehicle Records",
+    text: "Vehicle service information can be recorded more clearly, including inspection results and repair suggestions.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Can I register as a member online now?",
+    answer:
+      "Not yet. Online membership registration is not available at this stage. This website is currently for information, WhatsApp contact, and shop location only.",
+  },
+  {
+    question: "Can I book an appointment through the website?",
+    answer:
+      "Not yet. The online appointment system is still under development. Please message us on WhatsApp for service information.",
+  },
+  {
+    question: "Do you accept walk-in customers?",
+    answer:
+      "Service availability depends on our daily workload. Please message us on WhatsApp before visiting, or visit our shop for more information.",
+  },
+  {
+    question: "Is membership active immediately?",
+    answer:
+      "No. Membership activation is not available online at this stage. Future activation may require in-person verification at our shop.",
+  },
+  {
+    question: "Will Whole Hearted Car Service still serve non-members in the future?",
+    answer:
+      "Once our membership system is officially implemented, our services will be available to members only. Non-members may not be accepted.",
+  },
+  {
+    question: "I registered with Whole Hearted Car Service before. Do I need to buy membership immediately?",
+    answer:
+      "No. Customers who registered with us before the membership system officially begins will receive 1 year of free membership.",
+  },
+];
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Whole Hearted Car Service Limited is preparing a member-based car service experience in Kingston, Jamaica. Message us on WhatsApp or get directions to the shop."
+    />
+    <meta name="generator" content={Astro.generator} />
+    <title>Whole Hearted Car Service Limited | Member-Based Car Service in Kingston</title>
+  </head>
+  <body>
+    <div class="site-shell">
+      <a class="skip-link" href="#main">Skip to main content</a>
+
+      <header class="site-header" aria-label="Site header">
+        <nav class="nav-frame" data-nav>
+          <a class="brand" href="/" aria-label="Whole Hearted Car Service home">
+            <span class="brand-mark">WH</span>
+            <span class="brand-text">
+              <strong>Whole Hearted</strong>
+              <span>Car Service Limited</span>
+            </span>
+          </a>
+
+          <div class="nav-links" aria-label="Primary navigation">
+            <a href="#services">Services</a>
+            <a href="#membership">Membership</a>
+            <a href="/membership/">Benefits</a>
+            <a href="#faq">FAQ</a>
+            <a href="#location">Location</a>
+          </div>
+
+          <div class="nav-actions">
+            <a class="btn btn-ghost" href={mapsUrl} target="_blank" rel="noopener">
+              <Navigation /> Get Directions
+            </a>
+            <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener">
+              <MessageCircle /> Message Us
+            </a>
+          </div>
+
+          <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+            <Menu />
+          </button>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section class="hero">
+          <div class="hero-inner">
+            <div class="reveal">
+              <span class="eyebrow">Kingston, Jamaica Auto Care</span>
+              <h1>Become a Member. Drive with Confidence.</h1>
+              <p class="hero-copy">
+                Whole Hearted Car Service Limited is preparing to become a member-based car service company, creating a more organized, reliable, and transparent service experience for drivers in Jamaica.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener">
+                  <MessageCircle /> Message Us on WhatsApp
+                </a>
+                <a class="btn btn-outline" href={mapsUrl} target="_blank" rel="noopener">
+                  <MapPinned /> Get Directions
+                </a>
+              </div>
+              <div class="hero-proof" aria-label="Service highlights">
+                <div class="proof-item">
+                  <strong data-count="6">0</strong>
+                  <span>core service categories</span>
+                </div>
+                <div class="proof-item">
+                  <strong data-count="1">0</strong>
+                  <span>free year for registered customers</span>
+                </div>
+                <div class="proof-item">
+                  <strong data-count="9900">0</strong>
+                  <span>JMD annual draft membership price</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="bay-panel reveal" aria-label="Current service notice">
+              <div class="bay-panel-media">
+                <img
+                  src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=82"
+                  alt="A technician working inside an automotive service bay"
+                  loading="eager"
+                />
+                <span class="scan-line" aria-hidden="true"></span>
+              </div>
+              <div class="bay-panel-body">
+                <h2>Member-based service is in preparation.</h2>
+                <p>
+                  The website is currently for information, WhatsApp contact, and shop navigation only. Registration, KYC, activation, and online appointment features are not available yet.
+                </p>
+                <div class="bay-status">
+                  <div class="status-row"><span class="status-dot"></span><strong>WhatsApp contact is available now</strong></div>
+                  <div class="status-row"><span class="status-dot"></span><strong>Directions to the shop are available now</strong></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section section-amber" id="about">
+          <div class="container split">
+            <div class="about-media reveal">
+              <div class="photo-stack">
+                <img
+                  src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1100&q=82"
+                  alt="Automotive workshop tools and vehicle repair equipment"
+                  loading="lazy"
+                />
+              </div>
+              <div class="quote-plate">
+                <strong>Full-service automotive care.</strong>
+                <p>
+                  Public directory information presents WH Car Service as a Kingston automotive centre for repair, body work, maintenance, diagnostics, and transparent customer communication.
+                </p>
+              </div>
+            </div>
+            <div class="section-heading reveal">
+              <span class="eyebrow">About Us</span>
+              <h2>A more organized car service experience for Jamaican drivers.</h2>
+              <p>
+                Whole Hearted Car Service Limited is based at 16 Ferry Pen, Kingston, near Tropical Battery. The company is moving toward a member-based service system designed to reduce confusion, improve communication, and help customers receive clearer service arrangements.
+              </p>
+              <p>
+                Public directory information also highlights complete motor vehicle repair, auto body repair, maintenance support, diagnostic equipment, and experience with common brands including Honda, Suzuki, Toyota, and Nissan.
+              </p>
+              <p>
+                For now, the fastest way to start a conversation is WhatsApp. Send a message before visiting so the shop can guide you according to daily workload and service availability.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-dark" href={whatsappUrl} target="_blank" rel="noopener">
+                  <MessageCircle /> Start WhatsApp Chat
+                </a>
+                <a class="btn btn-outline" href="#location">
+                  <MapPin /> View Location
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-dark" id="services">
+          <div class="container">
+            <div class="section-heading reveal">
+              <span class="eyebrow">Our Services</span>
+              <h2>Service coverage for inspection, repair planning, parts, and support.</h2>
+              <p>
+                These service areas are presented for information only. Availability may depend on daily workload, inspection results, parts availability, and customer approval.
+              </p>
+            </div>
+
+            <div class="service-grid">
+              {
+                services.map((service) => {
+                  const Icon = service.icon;
+                  return (
+                    <article class="service-card reveal">
+                      <div class="icon-box"><Icon /></div>
+                      <h3>{service.title}</h3>
+                      <p>{service.text}</p>
+                    </article>
+                  );
+                })
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="membership">
+          <div class="container">
+            <div class="section-heading center reveal">
+              <span class="eyebrow">Membership Direction</span>
+              <h2>Future service will be built around activated members.</h2>
+              <p>
+                Whole Hearted Car Service Limited is preparing to become a member-based car service company. In the future, service will be available to members only.
+              </p>
+            </div>
+
+            <div class="membership-strip reveal">
+              <div>
+                <h3>Existing registered customers receive 1 year free.</h3>
+                <p>
+                  Before the membership system officially begins, customers who have previously registered with Whole Hearted Car Service Limited will automatically receive 1 year of free membership as appreciation for their trust and support.
+                </p>
+              </div>
+              <a class="btn btn-primary" href="/membership/">
+                View Membership Benefits <ArrowRight />
+              </a>
+            </div>
+
+            <div class="benefit-grid">
+              {
+                benefits.map((benefit) => {
+                  const Icon = benefit.icon;
+                  return (
+                    <article class="benefit-card reveal">
+                      <div class="icon-box"><Icon /></div>
+                      <h3>{benefit.title}</h3>
+                      <p>{benefit.text}</p>
+                    </article>
+                  );
+                })
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-dark" id="process">
+          <div class="container split">
+            <div class="section-heading reveal">
+              <span class="eyebrow">Service Flow</span>
+              <h2>Clearer steps from first message to vehicle pickup.</h2>
+              <p>
+                The member-based direction is designed to make service communication easier to follow, especially when repairs require inspection, quotations, parts checks, and staged decisions.
+              </p>
+            </div>
+            <div class="process">
+              <div class="process-step reveal">
+                <div class="step-number">01</div>
+                <div class="timeline">
+                  <h3>Message the shop</h3>
+                  <p>Start on WhatsApp and describe the vehicle issue or service need.</p>
+                </div>
+              </div>
+              <div class="process-step reveal">
+                <div class="step-number">02</div>
+                <div class="timeline">
+                  <h3>Inspect and explain</h3>
+                  <p>The vehicle may need inspection before a repair suggestion or quotation can be prepared.</p>
+                </div>
+              </div>
+              <div class="process-step reveal">
+                <div class="step-number">03</div>
+                <div class="timeline">
+                  <h3>Arrange repair and pickup</h3>
+                  <p>Approved work is arranged, updates are communicated, and pickup follows payment and completion steps.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-amber" id="notice">
+          <div class="container">
+            <div class="section-heading reveal">
+              <span class="eyebrow">Important Notice</span>
+              <h2>This website is an information and contact gateway only.</h2>
+              <p>
+                Please read these points before assuming online membership or appointment features are already active.
+              </p>
+            </div>
+            <div class="notice-grid">
+              <article class="notice-card strong reveal">
+                <div class="icon-box"><BadgeCheck /></div>
+                <h3>No online registration yet</h3>
+                <p>Membership registration, activation, KYC verification, and appointment system features are not available online yet.</p>
+              </article>
+              <article class="notice-card reveal">
+                <div class="icon-box"><Clock3 /></div>
+                <h3>Daily workload matters</h3>
+                <p>Service availability depends on workload. Please message us on WhatsApp before visiting whenever possible.</p>
+              </article>
+              <article class="notice-card reveal">
+                <div class="icon-box"><CheckCircle2 /></div>
+                <h3>Future in-person verification</h3>
+                <p>To activate membership in the future, customers may be required to visit the shop and complete verification.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="faq">
+          <div class="container">
+            <div class="section-heading center reveal">
+              <span class="eyebrow">FAQ</span>
+              <h2>Clear answers before you visit.</h2>
+              <p>
+                The current website is intentionally simple: learn about the service direction, message the shop, and navigate to the location.
+              </p>
+            </div>
+            <div class="faq-list">
+              {
+                faqs.map((faq) => (
+                  <details class="faq-item reveal">
+                    <summary>
+                      {faq.question}
+                      <Plus />
+                    </summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="location">
+          <div class="container">
+            <div class="location-panel reveal">
+              <div>
+                <span class="eyebrow">Find the Shop</span>
+                <h2>16 Ferry Pen, Kingston, Jamaica</h2>
+                <p>
+                  Located near Tropical Battery. Use Google Maps, Apple Maps, or Waze to start navigation from your current location.
+                </p>
+                <p><strong>WhatsApp:</strong> 876-333-3322</p>
+              </div>
+              <div class="direction-grid" aria-label="Navigation links">
+                <a class="btn btn-primary" href={mapsUrl} target="_blank" rel="noopener">
+                  <MapPinned /> Google Maps Directions
+                </a>
+                <a class="btn btn-ghost" href={appleMapsUrl} target="_blank" rel="noopener">
+                  <Navigation /> Apple Maps
+                </a>
+                <a class="btn btn-ghost" href={wazeUrl} target="_blank" rel="noopener">
+                  <Navigation /> Waze Navigation
+                </a>
+                <a class="btn btn-ghost" href={whatsappUrl} target="_blank" rel="noopener">
+                  <MessageCircle /> Message on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-grid">
+          <div>
+            <a class="brand" href="/" aria-label="Whole Hearted Car Service home">
+              <span class="brand-mark">WH</span>
+              <span class="brand-text">
+                <strong>Whole Hearted</strong>
+                <span>Car Service Limited</span>
+              </span>
+            </a>
+            <p>
+              Member-based car service in preparation for drivers in Kingston, Jamaica.
+            </p>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul class="footer-list">
+              <li><a href={whatsappUrl} target="_blank" rel="noopener">WhatsApp: 876-333-3322</a></li>
+              <li><a href={mapsUrl} target="_blank" rel="noopener">{address}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Services</h3>
+            <ul class="footer-list">
+              <li>Diagnostics & Inspection</li>
+              <li>Maintenance</li>
+              <li>Body & Paint</li>
+              <li>Overseas Parts Sourcing</li>
+              <li>Towing Support</li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="mobile-cta" aria-label="Mobile quick actions">
+        <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener">
+          <MessageCircle /> WhatsApp
+        </a>
+        <a class="btn btn-ghost" href={mapsUrl} target="_blank" rel="noopener">
+          <Navigation /> Directions
+        </a>
+      </div>
+    </div>
+
+    <script>
+      const nav = document.querySelector("[data-nav]");
+      const toggle = document.querySelector("[data-menu-toggle]");
+
+      toggle?.addEventListener("click", () => {
+        const isOpen = nav?.getAttribute("data-open") === "true";
+        nav?.setAttribute("data-open", String(!isOpen));
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+        toggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+        document.body.classList.toggle("nav-open", !isOpen);
+      });
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          nav?.setAttribute("data-open", "false");
+          toggle?.setAttribute("aria-expanded", "false");
+          document.body.classList.remove("nav-open");
+        });
+      });
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealItems = document.querySelectorAll(".reveal");
+
+      if (prefersReducedMotion) {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.16 }
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+      }
+
+      const counters = document.querySelectorAll("[data-count]");
+      const formatCount = (value) => (value >= 1000 ? value.toLocaleString("en-US") : String(value));
+      const countObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const target = entry.target;
+            const finalValue = Number(target.getAttribute("data-count") || "0");
+            if (prefersReducedMotion) {
+              target.textContent = formatCount(finalValue);
+              countObserver.unobserve(target);
+              return;
+            }
+            let start = 0;
+            const duration = 1100;
+            const startedAt = performance.now();
+            const tick = (now) => {
+              const progress = Math.min((now - startedAt) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              target.textContent = formatCount(Math.round(start + (finalValue - start) * eased));
+              if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+            countObserver.unobserve(target);
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      counters.forEach((counter) => countObserver.observe(counter));
+    </script>
+  </body>
 </html>

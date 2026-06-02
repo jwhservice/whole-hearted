@@ -1,0 +1,474 @@
+---
+import "../styles/global.css";
+import {
+  ArrowLeft,
+  BadgeCheck,
+  Car,
+  CheckCircle2,
+  ClipboardCheck,
+  Gift,
+  MapPinned,
+  Menu,
+  MessageCircle,
+  Navigation,
+  PackageSearch,
+  Plus,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Users,
+  WalletCards,
+  Wrench,
+} from "@lucide/astro";
+
+const whatsappUrl =
+  "https://wa.me/18763333322?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Whole%20Hearted%20Car%20Service%20membership.";
+const mapsUrl =
+  "https://www.google.com/maps/dir/?api=1&destination=16%20Ferry%20Pen%2C%20Kingston%2C%20Jamaica";
+
+const tiers = [
+  {
+    name: "Basic Member",
+    rate: "2%",
+    text: "Designed for standard member customers who want organized service records and communication.",
+  },
+  {
+    name: "Silver Member",
+    rate: "5%",
+    text: "For higher-spend or upgraded customers who need stronger value from repeat service.",
+  },
+  {
+    name: "Gold Member",
+    rate: "10%",
+    text: "For high-value customers who use the shop as a regular service partner.",
+  },
+  {
+    name: "VIP Member",
+    rate: "15%",
+    text: "For priority long-term customers under the highest draft points return tier.",
+  },
+];
+
+const benefits = [
+  {
+    icon: ClipboardCheck,
+    title: "Service Records",
+    text: "Vehicle service information can be managed more clearly, including inspection results, repair suggestions, parts needs, and service history.",
+  },
+  {
+    icon: WalletCards,
+    title: "Points Return",
+    text: "Members may receive points after actual paid service is completed and the vehicle is delivered, based on the member level recorded in the system.",
+  },
+  {
+    icon: Users,
+    title: "Referral Reward",
+    text: "Each member may receive a referral code. When a new customer registers with it and completes actual service, the referring member may receive a 1% points reward.",
+  },
+  {
+    icon: PackageSearch,
+    title: "Parts Sourcing Support",
+    text: "Members can request assistance with overseas parts sourcing when local parts are hard to find.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Better WhatsApp Support",
+    text: "Members can use WhatsApp for service questions, appointment information, parts updates, and vehicle status communication.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Priority Future Features",
+    text: "As the system develops, activated members will receive access to future service features before non-members.",
+  },
+];
+
+const rules = [
+  {
+    title: "Membership is not free repair",
+    text: "Membership benefits do not mean free repair, free inspection, free parts, or repair insurance.",
+    bullets: ["Inspection fees", "Repair labor fees", "Parts costs", "Towing fees", "Parking or holding fees", "Special testing, programming, matching, or calibration costs"],
+  },
+  {
+    title: "One vehicle, one registration",
+    text: "Membership is created by individual customer and vehicle registration.",
+    bullets: ["Each vehicle must be registered separately", "Each vehicle requires a separate membership fee", "Points generated under the same customer can be shared in the same member account", "Vehicle information must be true, complete, and accurate"],
+  },
+  {
+    title: "Points are not cash",
+    text: "Points are intended for future spending at Whole Hearted Car Service Limited.",
+    bullets: ["Points cannot be exchanged for cash", "Points cannot be privately sold", "Points cannot be transferred to another person's account", "Canceled, unpaid, disputed, or unfinished service does not generate points"],
+  },
+  {
+    title: "Inspection comes before quotation",
+    text: "Vehicle faults often require inspection before clear service recommendations can be prepared.",
+    bullets: ["Inspection fees are technical labor fees and are generally non-refundable", "A repair quotation may change if new issues are found after disassembly", "Customers may choose whether to continue with repair", "Customer-supplied parts remain the customer's responsibility"],
+  },
+];
+
+const faqs = [
+  {
+    question: "What is the draft annual membership price?",
+    answer: "The current draft price is JMD 9,900 per year, tax included. Future official pricing may follow the latest published company rules.",
+  },
+  {
+    question: "When does membership become valid?",
+    answer: "Membership is expected to be valid for 1 year from activation. Future activation may require in-person identity confirmation and vehicle registration at the shop.",
+  },
+  {
+    question: "Can I activate membership online today?",
+    answer: "No. Online activation is not available at this stage. This page explains the draft membership direction and benefits only.",
+  },
+  {
+    question: "Do existing registered customers get a free membership year?",
+    answer: "Yes. Customers who registered with Whole Hearted Car Service Limited before the membership system officially begins will receive 1 year of free membership.",
+  },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Membership benefits, points tiers, service notices, and draft member rules for Whole Hearted Car Service Limited in Kingston, Jamaica."
+    />
+    <meta name="generator" content={Astro.generator} />
+    <title>Membership Benefits | Whole Hearted Car Service Limited</title>
+  </head>
+  <body>
+    <div class="site-shell">
+      <a class="skip-link" href="#main">Skip to main content</a>
+
+      <header class="site-header" aria-label="Site header">
+        <nav class="nav-frame" data-nav>
+          <a class="brand" href="/" aria-label="Whole Hearted Car Service home">
+            <span class="brand-mark">WH</span>
+            <span class="brand-text">
+              <strong>Whole Hearted</strong>
+              <span>Car Service Limited</span>
+            </span>
+          </a>
+
+          <div class="nav-links" aria-label="Primary navigation">
+            <a href="/">Home</a>
+            <a href="#benefits">Benefits</a>
+            <a href="#tiers">Points</a>
+            <a href="#rules">Rules</a>
+            <a href="#faq">FAQ</a>
+          </div>
+
+          <div class="nav-actions">
+            <a class="btn btn-ghost" href={mapsUrl} target="_blank" rel="noopener">
+              <Navigation /> Get Directions
+            </a>
+            <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener">
+              <MessageCircle /> Message Us
+            </a>
+          </div>
+
+          <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+            <Menu />
+          </button>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section class="membership-hero">
+          <div class="container reveal">
+            <span class="eyebrow">Membership Benefits</span>
+            <h1>Member-based service, clearer records, and better follow-up.</h1>
+            <p class="hero-copy">
+              Whole Hearted Car Service Limited is building a membership system for a more stable, organized, and transparent automotive service experience in Kingston, Jamaica.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener">
+                <MessageCircle /> Ask About Membership
+              </a>
+              <a class="btn btn-outline" href="/">
+                <ArrowLeft /> Back to Home
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="pricing-band">
+          <div class="container pricing-grid reveal">
+            <div class="price-tag">
+              <span>Draft annual price</span>
+              <strong>JMD 9,900</strong>
+              <small>Tax included · per year</small>
+            </div>
+            <div class="section-heading">
+              <span class="eyebrow">Special Offer</span>
+              <h2>Existing registered customers receive 1 year free.</h2>
+              <p>
+                Before the membership system officially begins, customers who have previously registered with Whole Hearted Car Service Limited will automatically receive 1 year of free membership.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="benefits">
+          <div class="container">
+            <div class="section-heading center reveal">
+              <span class="eyebrow">Core Benefits</span>
+              <h2>Designed around communication, records, points, and future access.</h2>
+              <p>
+                The membership system is intended to improve service organization. It does not replace normal service charges or technical inspection requirements.
+              </p>
+            </div>
+
+            <div class="benefit-grid">
+              {
+                benefits.map((benefit) => {
+                  const Icon = benefit.icon;
+                  return (
+                    <article class="benefit-card reveal">
+                      <div class="icon-box"><Icon /></div>
+                      <h3>{benefit.title}</h3>
+                      <p>{benefit.text}</p>
+                    </article>
+                  );
+                })
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-dark" id="tiers">
+          <div class="container">
+            <div class="section-heading reveal">
+              <span class="eyebrow">Points Tiers</span>
+              <h2>Draft points return levels after completed service.</h2>
+              <p>
+                Points are generated only after actual consumption is completed and the vehicle is delivered. Canceled repairs, unpaid projects, and unfinished service do not generate points.
+              </p>
+            </div>
+
+            <div class="tier-grid">
+              {
+                tiers.map((tier) => (
+                  <article class="tier-card reveal">
+                    <div class="icon-box"><Star /></div>
+                    <h3>{tier.name}</h3>
+                    <strong>{tier.rate}</strong>
+                    <p>{tier.text}</p>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-amber">
+          <div class="container split">
+            <div class="section-heading reveal">
+              <span class="eyebrow">Referral Reward</span>
+              <h2>Members may introduce new customers with a referral code.</h2>
+              <p>
+                When a new customer uses an existing member's referral code during first registration and later completes actual service, the referring member may receive a points reward equal to 1% of that new customer's actual spending.
+              </p>
+            </div>
+            <div class="notice-card strong reveal">
+              <div class="icon-box"><Gift /></div>
+              <h3>Referral rewards are points, not cash.</h3>
+              <p>
+                Referral rewards apply only to eligible new customers. Renewal customers, already registered customers, and already activated customers cannot repeatedly use referral codes.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="rules">
+          <div class="container">
+            <div class="section-heading center reveal">
+              <span class="eyebrow">Member Notice</span>
+              <h2>Important rules before joining the future member system.</h2>
+              <p>
+                These points summarize the customer-facing draft membership rules. Future official rules may be adjusted according to company policy.
+              </p>
+            </div>
+
+            <div class="rule-grid">
+              {
+                rules.map((rule) => (
+                  <article class="rule-card reveal">
+                    <div class="icon-box"><CheckCircle2 /></div>
+                    <h3>{rule.title}</h3>
+                    <p>{rule.text}</p>
+                    <ul>
+                      {rule.bullets.map((bullet) => (
+                        <li>{bullet}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))
+              }
+            </div>
+
+            <p class="fine-print reveal">
+              Membership is not insurance. It does not guarantee that a vehicle will not have future faults, and it does not make Whole Hearted Car Service Limited responsible for unrepaired issues, customer-refused work, customer-supplied part quality, original hidden faults, or problems outside the company's confirmed service scope.
+            </p>
+          </div>
+        </section>
+
+        <section class="section section-dark">
+          <div class="container split">
+            <div class="section-heading reveal">
+              <span class="eyebrow">Future Activation</span>
+              <h2>Activation may require in-person verification.</h2>
+              <p>
+                Future membership activation may require customer name, phone number, vehicle information, plate number, vehicle documents, and KYC identity confirmation when necessary.
+              </p>
+            </div>
+            <div class="notice-grid">
+              <article class="notice-card reveal">
+                <div class="icon-box"><BadgeCheck /></div>
+                <h3>Customer identity</h3>
+                <p>Customer name, phone number, and required identity confirmation may be needed.</p>
+              </article>
+              <article class="notice-card reveal">
+                <div class="icon-box"><Car /></div>
+                <h3>Vehicle details</h3>
+                <p>Vehicle information, plate number, and documents may be required for accurate records.</p>
+              </article>
+              <article class="notice-card reveal">
+                <div class="icon-box"><Wrench /></div>
+                <h3>Service process</h3>
+                <p>Members still follow inspection, quotation, repair, payment, parts, pickup, and parking rules.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="faq">
+          <div class="container">
+            <div class="section-heading center reveal">
+              <span class="eyebrow">Membership FAQ</span>
+              <h2>Fast answers about the draft membership system.</h2>
+            </div>
+            <div class="faq-list">
+              {
+                faqs.map((faq) => (
+                  <details class="faq-item reveal">
+                    <summary>
+                      {faq.question}
+                      <Plus />
+                    </summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="contact">
+          <div class="container">
+            <div class="location-panel reveal">
+              <div>
+                <span class="eyebrow">Ready to Ask?</span>
+                <h2>Message the shop on WhatsApp before visiting.</h2>
+                <p>
+                  The website does not accept online membership activation or booking. For current service information, start with WhatsApp.
+                </p>
+              </div>
+              <div class="direction-grid">
+                <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener">
+                  <MessageCircle /> Message Us on WhatsApp
+                </a>
+                <a class="btn btn-ghost" href={mapsUrl} target="_blank" rel="noopener">
+                  <MapPinned /> Get Directions
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-grid">
+          <div>
+            <a class="brand" href="/" aria-label="Whole Hearted Car Service home">
+              <span class="brand-mark">WH</span>
+              <span class="brand-text">
+                <strong>Whole Hearted</strong>
+                <span>Car Service Limited</span>
+              </span>
+            </a>
+            <p>Membership information for a future member-based service system.</p>
+          </div>
+          <div>
+            <h3>Quick Actions</h3>
+            <ul class="footer-list">
+              <li><a href={whatsappUrl} target="_blank" rel="noopener">Message Us on WhatsApp</a></li>
+              <li><a href={mapsUrl} target="_blank" rel="noopener">Get Directions</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Shop</h3>
+            <ul class="footer-list">
+              <li>Whole Hearted Car Service Limited</li>
+              <li>16 Ferry Pen, Kingston, Jamaica</li>
+              <li>Near Tropical Battery</li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="mobile-cta" aria-label="Mobile quick actions">
+        <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener">
+          <MessageCircle /> WhatsApp
+        </a>
+        <a class="btn btn-ghost" href={mapsUrl} target="_blank" rel="noopener">
+          <Navigation /> Directions
+        </a>
+      </div>
+    </div>
+
+    <script>
+      const nav = document.querySelector("[data-nav]");
+      const toggle = document.querySelector("[data-menu-toggle]");
+
+      toggle?.addEventListener("click", () => {
+        const isOpen = nav?.getAttribute("data-open") === "true";
+        nav?.setAttribute("data-open", String(!isOpen));
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+        toggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+        document.body.classList.toggle("nav-open", !isOpen);
+      });
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          nav?.setAttribute("data-open", "false");
+          toggle?.setAttribute("aria-expanded", "false");
+          document.body.classList.remove("nav-open");
+        });
+      });
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealItems = document.querySelectorAll(".reveal");
+
+      if (prefersReducedMotion) {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.16 }
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+      }
+    </script>
+  </body>
+</html>
