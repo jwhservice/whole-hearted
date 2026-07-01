@@ -8,6 +8,7 @@ import {
   ClipboardCheck,
   Clock3,
   Gauge,
+  LogIn,
   MapPin,
   MapPinned,
   Menu,
@@ -23,6 +24,7 @@ import {
 
 const whatsappUrl =
   "https://wa.me/18763333322?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Whole%20Hearted%20Car%20Service%20membership.";
+const portalUrl = "https://portal.jwhcs.com";
 const address = "16 Ferry Pen, Kingston, Jamaica";
 const mapsUrl =
   "https://www.google.com/maps/dir/?api=1&destination=16%20Ferry%20Pen%2C%20Kingston%2C%20Jamaica";
@@ -86,12 +88,12 @@ const faqs = [
   {
     question: "Can I register as a member online now?",
     answer:
-      "Not yet. Online membership registration is not available at this stage. This website is currently for information, WhatsApp contact, and shop location only.",
+      "Client login and intake requests are handled through the Whole Hearted client portal. WhatsApp remains available for service questions and shop coordination.",
   },
   {
     question: "Can I book an appointment through the website?",
     answer:
-      "Not yet. The online appointment system is still under development. Please message us on WhatsApp for service information.",
+      "Please use the client portal for intake requests, or message us on WhatsApp when you need direct service guidance before visiting.",
   },
   {
     question: "Do you accept walk-in customers?",
@@ -101,12 +103,12 @@ const faqs = [
   {
     question: "Is membership active immediately?",
     answer:
-      "No. Membership activation is not available online at this stage. Future activation may require in-person verification at our shop.",
+      "Membership activation is subject to account review, vehicle registration, and any verification required by Whole Hearted Car Service Limited.",
   },
   {
     question: "Will Whole Hearted Car Service still serve non-members in the future?",
     answer:
-      "Once our membership system is officially implemented, our services will be available to members only. Non-members may not be accepted.",
+      "Whole Hearted Car Service Limited is structured around member-based service. Intake eligibility and service acceptance follow the company's published customer policy.",
   },
   {
     question: "I registered with Whole Hearted Car Service before. Do I need to buy membership immediately?",
@@ -119,14 +121,13 @@ const faqs = [
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Whole Hearted Car Service Limited is preparing a member-based car service experience in Kingston, Jamaica. Message us on WhatsApp or get directions to the shop."
+      content="Whole Hearted Car Service Limited provides a member-centered automotive service experience in Kingston, Jamaica, with client portal access, WhatsApp support, and shop directions."
     />
-    <meta name="generator" content={Astro.generator} />
     <title>Whole Hearted Car Service Limited | Member-Based Car Service in Kingston</title>
   </head>
   <body>
@@ -136,7 +137,7 @@ const faqs = [
       <header class="site-header" aria-label="Site header">
         <nav class="nav-frame" data-nav>
           <a class="brand" href="/" aria-label="Whole Hearted Car Service home">
-            <span class="brand-mark">WH</span>
+            <img class="brand-logo" src="/logo.png" alt="" width="40" height="40" />
             <span class="brand-text">
               <strong>Whole Hearted</strong>
               <span>Car Service Limited</span>
@@ -173,9 +174,12 @@ const faqs = [
               <span class="eyebrow">Kingston, Jamaica Auto Care</span>
               <h1>Become a Member. Drive with Confidence.</h1>
               <p class="hero-copy">
-                Whole Hearted Car Service Limited is preparing to become a member-based car service company, creating a more organized, reliable, and transparent service experience for drivers in Jamaica.
+                Whole Hearted Car Service Limited delivers a member-centered automotive service experience built around clear communication, organized vehicle records, and accountable service coordination for drivers in Jamaica.
               </p>
               <div class="hero-actions">
+                <a class="btn btn-portal" href={portalUrl} target="_blank" rel="noopener">
+                  <LogIn /> Open Member Portal
+                </a>
                 <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener">
                   <MessageCircle /> Message Us on WhatsApp
                 </a>
@@ -194,12 +198,12 @@ const faqs = [
                 </div>
                 <div class="proof-item">
                   <strong data-count="9900">0</strong>
-                  <span>JMD annual draft membership price</span>
+                  <span>JMD published annual membership rate</span>
                 </div>
               </div>
             </div>
 
-            <aside class="bay-panel reveal" aria-label="Current service notice">
+            <aside class="bay-panel reveal" aria-label="Client service notice">
               <div class="bay-panel-media">
                 <img
                   src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=82"
@@ -209,11 +213,12 @@ const faqs = [
                 <span class="scan-line" aria-hidden="true"></span>
               </div>
               <div class="bay-panel-body">
-                <h2>Member-based service is in preparation.</h2>
+                <h2>Client portal access is available.</h2>
                 <p>
-                  The website is currently for information, WhatsApp contact, and shop navigation only. Registration, KYC, activation, and online appointment features are not available yet.
+                  Members and prospective customers can use the portal for login and intake requests. WhatsApp and shop directions remain available for direct service coordination.
                 </p>
                 <div class="bay-status">
+                  <div class="status-row"><span class="status-dot"></span><strong>Member portal is available now</strong></div>
                   <div class="status-row"><span class="status-dot"></span><strong>WhatsApp contact is available now</strong></div>
                   <div class="status-row"><span class="status-dot"></span><strong>Directions to the shop are available now</strong></div>
                 </div>
@@ -243,13 +248,13 @@ const faqs = [
               <span class="eyebrow">About Us</span>
               <h2>A more organized car service experience for Jamaican drivers.</h2>
               <p>
-                Whole Hearted Car Service Limited is based at 16 Ferry Pen, Kingston, near Tropical Battery. The company is moving toward a member-based service system designed to reduce confusion, improve communication, and help customers receive clearer service arrangements.
+                Whole Hearted Car Service Limited is based at 16 Ferry Pen, Kingston, near Tropical Battery. The company operates with a member-centered service model designed to reduce confusion, improve communication, and help customers receive clearer service arrangements.
               </p>
               <p>
                 Public directory information also highlights complete motor vehicle repair, auto body repair, maintenance support, diagnostic equipment, and experience with common brands including Honda, Suzuki, Toyota, and Nissan.
               </p>
               <p>
-                For now, the fastest way to start a conversation is WhatsApp. Send a message before visiting so the shop can guide you according to daily workload and service availability.
+                For intake, account access, and service requests, use the client portal or send a WhatsApp message before visiting so the shop can guide you according to daily workload and service availability.
               </p>
               <div class="hero-actions">
                 <a class="btn btn-dark" href={whatsappUrl} target="_blank" rel="noopener">
@@ -294,9 +299,9 @@ const faqs = [
           <div class="container">
             <div class="section-heading center reveal">
               <span class="eyebrow">Membership Direction</span>
-              <h2>Future service will be built around activated members.</h2>
+              <h2>Service is built around activated members.</h2>
               <p>
-                Whole Hearted Car Service Limited is preparing to become a member-based car service company. In the future, service will be available to members only.
+                Whole Hearted Car Service Limited uses a member-based service model so customer records, communication, intake, and service follow-up can be handled with greater consistency.
               </p>
             </div>
 
@@ -304,7 +309,7 @@ const faqs = [
               <div>
                 <h3>Existing registered customers receive 1 year free.</h3>
                 <p>
-                  Before the membership system officially begins, customers who have previously registered with Whole Hearted Car Service Limited will automatically receive 1 year of free membership as appreciation for their trust and support.
+                  Customers who registered with Whole Hearted Car Service Limited before the membership policy launch receive 1 year of complimentary membership as appreciation for their trust and support.
                 </p>
               </div>
               <a class="btn btn-primary" href="/membership/">
@@ -335,7 +340,7 @@ const faqs = [
               <span class="eyebrow">Service Flow</span>
               <h2>Clearer steps from first message to vehicle pickup.</h2>
               <p>
-                The member-based direction is designed to make service communication easier to follow, especially when repairs require inspection, quotations, parts checks, and staged decisions.
+                The member-based process makes service communication easier to follow, especially when repairs require inspection, quotations, parts checks, and staged decisions.
               </p>
             </div>
             <div class="process">
@@ -368,16 +373,16 @@ const faqs = [
           <div class="container">
             <div class="section-heading reveal">
               <span class="eyebrow">Important Notice</span>
-              <h2>This website is an information and contact gateway only.</h2>
+              <h2>Use the appropriate channel for each service need.</h2>
               <p>
-                Please read these points before assuming online membership or appointment features are already active.
+                The client portal supports member login and intake requests. WhatsApp and shop navigation remain available for direct coordination.
               </p>
             </div>
             <div class="notice-grid">
               <article class="notice-card strong reveal">
                 <div class="icon-box"><BadgeCheck /></div>
-                <h3>No online registration yet</h3>
-                <p>Membership registration, activation, KYC verification, and appointment system features are not available online yet.</p>
+                <h3>Client portal access</h3>
+                <p>Use the portal for member login and intake requests connected to Whole Hearted Car Service Limited.</p>
               </article>
               <article class="notice-card reveal">
                 <div class="icon-box"><Clock3 /></div>
@@ -386,8 +391,8 @@ const faqs = [
               </article>
               <article class="notice-card reveal">
                 <div class="icon-box"><CheckCircle2 /></div>
-                <h3>Future in-person verification</h3>
-                <p>To activate membership in the future, customers may be required to visit the shop and complete verification.</p>
+                <h3>Account verification</h3>
+                <p>Membership activation may require customer, vehicle, and identity verification according to company policy.</p>
               </article>
             </div>
           </div>
@@ -399,7 +404,7 @@ const faqs = [
               <span class="eyebrow">FAQ</span>
               <h2>Clear answers before you visit.</h2>
               <p>
-                The current website is intentionally simple: learn about the service direction, message the shop, and navigate to the location.
+                Review the service policy, access the client portal, message the shop, or navigate to the location before visiting.
               </p>
             </div>
             <div class="faq-list">
@@ -452,14 +457,14 @@ const faqs = [
         <div class="container footer-grid">
           <div>
             <a class="brand" href="/" aria-label="Whole Hearted Car Service home">
-              <span class="brand-mark">WH</span>
+              <img class="brand-logo" src="/logo.png" alt="" width="40" height="40" />
               <span class="brand-text">
                 <strong>Whole Hearted</strong>
                 <span>Car Service Limited</span>
               </span>
             </a>
             <p>
-              Member-based car service in preparation for drivers in Kingston, Jamaica.
+              Member-centered car service for drivers in Kingston, Jamaica.
             </p>
           </div>
           <div>

@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Gift,
+  LogIn,
   MapPinned,
   Menu,
   MessageCircle,
@@ -23,6 +24,7 @@ import {
 
 const whatsappUrl =
   "https://wa.me/18763333322?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Whole%20Hearted%20Car%20Service%20membership.";
+const portalUrl = "https://portal.jwhcs.com";
 const mapsUrl =
   "https://www.google.com/maps/dir/?api=1&destination=16%20Ferry%20Pen%2C%20Kingston%2C%20Jamaica";
 
@@ -45,7 +47,7 @@ const tiers = [
   {
     name: "VIP Member",
     rate: "15%",
-    text: "For priority long-term customers under the highest draft points return tier.",
+    text: "For priority long-term customers under the highest published points return tier.",
   },
 ];
 
@@ -77,8 +79,8 @@ const benefits = [
   },
   {
     icon: ShieldCheck,
-    title: "Priority Future Features",
-    text: "As the system develops, activated members will receive access to future service features before non-members.",
+    title: "Priority Member Access",
+    text: "Activated members receive access to eligible member service features, account updates, and customer support channels according to company policy.",
   },
 ];
 
@@ -107,16 +109,16 @@ const rules = [
 
 const faqs = [
   {
-    question: "What is the draft annual membership price?",
-    answer: "The current draft price is JMD 9,900 per year, tax included. Future official pricing may follow the latest published company rules.",
+    question: "What is the annual membership price?",
+    answer: "The published annual membership rate is JMD 9,900 per year, tax included. Pricing and eligibility follow the latest company policy.",
   },
   {
     question: "When does membership become valid?",
-    answer: "Membership is expected to be valid for 1 year from activation. Future activation may require in-person identity confirmation and vehicle registration at the shop.",
+    answer: "Membership is valid for 1 year from activation unless the company publishes a different term for a specific offer. Activation may require identity confirmation and vehicle registration.",
   },
   {
-    question: "Can I activate membership online today?",
-    answer: "No. Online activation is not available at this stage. This page explains the draft membership direction and benefits only.",
+    question: "Where can I access my member account or submit an intake request?",
+    answer: "Use the Whole Hearted client portal at portal.jwhcs.com for member login and intake requests. WhatsApp remains available for direct service questions.",
   },
   {
     question: "Do existing registered customers get a free membership year?",
@@ -128,14 +130,13 @@ const faqs = [
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Membership benefits, points tiers, service notices, and draft member rules for Whole Hearted Car Service Limited in Kingston, Jamaica."
+      content="Membership benefits, points tiers, service notices, and member rules for Whole Hearted Car Service Limited in Kingston, Jamaica."
     />
-    <meta name="generator" content={Astro.generator} />
     <title>Membership Benefits | Whole Hearted Car Service Limited</title>
   </head>
   <body>
@@ -145,7 +146,7 @@ const faqs = [
       <header class="site-header" aria-label="Site header">
         <nav class="nav-frame" data-nav>
           <a class="brand" href="/" aria-label="Whole Hearted Car Service home">
-            <span class="brand-mark">WH</span>
+            <img class="brand-logo" src="/logo.png" alt="" width="40" height="40" />
             <span class="brand-text">
               <strong>Whole Hearted</strong>
               <span>Car Service Limited</span>
@@ -181,9 +182,12 @@ const faqs = [
             <span class="eyebrow">Membership Benefits</span>
             <h1>Member-based service, clearer records, and better follow-up.</h1>
             <p class="hero-copy">
-              Whole Hearted Car Service Limited is building a membership system for a more stable, organized, and transparent automotive service experience in Kingston, Jamaica.
+              Whole Hearted Car Service Limited provides a membership experience for a more stable, organized, and transparent automotive service relationship in Kingston, Jamaica.
             </p>
             <div class="hero-actions">
+              <a class="btn btn-portal" href={portalUrl} target="_blank" rel="noopener">
+                <LogIn /> Open Member Portal
+              </a>
               <a class="btn btn-primary" href={whatsappUrl} target="_blank" rel="noopener">
                 <MessageCircle /> Ask About Membership
               </a>
@@ -197,7 +201,7 @@ const faqs = [
         <section class="pricing-band">
           <div class="container pricing-grid reveal">
             <div class="price-tag">
-              <span>Draft annual price</span>
+              <span>Annual membership</span>
               <strong>JMD 9,900</strong>
               <small>Tax included · per year</small>
             </div>
@@ -205,7 +209,7 @@ const faqs = [
               <span class="eyebrow">Special Offer</span>
               <h2>Existing registered customers receive 1 year free.</h2>
               <p>
-                Before the membership system officially begins, customers who have previously registered with Whole Hearted Car Service Limited will automatically receive 1 year of free membership.
+                Customers who registered with Whole Hearted Car Service Limited before the membership policy launch receive 1 year of complimentary membership.
               </p>
             </div>
           </div>
@@ -242,7 +246,7 @@ const faqs = [
           <div class="container">
             <div class="section-heading reveal">
               <span class="eyebrow">Points Tiers</span>
-              <h2>Draft points return levels after completed service.</h2>
+              <h2>Published points return levels after completed service.</h2>
               <p>
                 Points are generated only after actual consumption is completed and the vehicle is delivered. Canceled repairs, unpaid projects, and unfinished service do not generate points.
               </p>
@@ -286,9 +290,9 @@ const faqs = [
           <div class="container">
             <div class="section-heading center reveal">
               <span class="eyebrow">Member Notice</span>
-              <h2>Important rules before joining the future member system.</h2>
+              <h2>Important rules before joining the member system.</h2>
               <p>
-                These points summarize the customer-facing draft membership rules. Future official rules may be adjusted according to company policy.
+                These points summarize customer-facing membership rules. Official rules may be adjusted according to published company policy.
               </p>
             </div>
 
@@ -318,10 +322,10 @@ const faqs = [
         <section class="section section-dark">
           <div class="container split">
             <div class="section-heading reveal">
-              <span class="eyebrow">Future Activation</span>
-              <h2>Activation may require in-person verification.</h2>
+              <span class="eyebrow">Member Activation</span>
+              <h2>Activation may require account and vehicle verification.</h2>
               <p>
-                Future membership activation may require customer name, phone number, vehicle information, plate number, vehicle documents, and KYC identity confirmation when necessary.
+                Membership activation may require customer name, phone number, vehicle information, plate number, vehicle documents, and identity confirmation when necessary.
               </p>
             </div>
             <div class="notice-grid">
@@ -348,7 +352,7 @@ const faqs = [
           <div class="container">
             <div class="section-heading center reveal">
               <span class="eyebrow">Membership FAQ</span>
-              <h2>Fast answers about the draft membership system.</h2>
+              <h2>Fast answers about the membership system.</h2>
             </div>
             <div class="faq-list">
               {
@@ -371,9 +375,9 @@ const faqs = [
             <div class="location-panel reveal">
               <div>
                 <span class="eyebrow">Ready to Ask?</span>
-                <h2>Message the shop on WhatsApp before visiting.</h2>
+                <h2>Use the portal for member access, or message the shop before visiting.</h2>
                 <p>
-                  The website does not accept online membership activation or booking. For current service information, start with WhatsApp.
+                  The client portal supports member login and intake requests. For direct service information, start with WhatsApp.
                 </p>
               </div>
               <div class="direction-grid">
@@ -393,13 +397,13 @@ const faqs = [
         <div class="container footer-grid">
           <div>
             <a class="brand" href="/" aria-label="Whole Hearted Car Service home">
-              <span class="brand-mark">WH</span>
+              <img class="brand-logo" src="/logo.png" alt="" width="40" height="40" />
               <span class="brand-text">
                 <strong>Whole Hearted</strong>
                 <span>Car Service Limited</span>
               </span>
             </a>
-            <p>Membership information for a future member-based service system.</p>
+            <p>Membership information for Whole Hearted Car Service Limited customers.</p>
           </div>
           <div>
             <h3>Quick Actions</h3>
